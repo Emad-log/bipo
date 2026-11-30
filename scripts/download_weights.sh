@@ -2,8 +2,7 @@
 # Download the byte-model 1B weights (CC BY-NC 4.0, see WEIGHTS_LICENSE) into ./weights and verify their checksums.
 #   bash scripts/download_weights.sh            # or: WEIGHTS_BASE=<mirror URL> bash scripts/download_weights.sh
 set -euo pipefail
-# TODO before publishing: replace <hf-user> with the Hugging Face account that hosts the weights.
-BASE="${WEIGHTS_BASE:-https://huggingface.co/<hf-user>/byte-model-1b/resolve/main}"
+BASE="${WEIGHTS_BASE:-https://huggingface.co/emadgee/byte-model-1b/resolve/main}"
 DIR="${WEIGHTS_DIR:-weights}"
 mkdir -p "$DIR"
 for f in byte-model-1b-ema-step1093750.safetensors config.json; do

@@ -2,7 +2,7 @@
 
 **A 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. No tokenizer, no text encoder, no VAE, no diffusion.**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/byte-model-1b/blob/main/notebooks/byte_model_colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/byte-model-1b/blob/main/notebooks/byte_model_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgee%2Fbyte--model--1b-yellow)](https://huggingface.co/emadgee/byte-model-1b)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
 

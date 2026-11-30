@@ -1,0 +1,33 @@
+Captions for uncurated-32.png (row-major; 32 random picks of the 1,024 eval captions, numpy default_rng(0); cfg 3, seed 1234):
+ 1. [946] A vehicle displays a customized license plate and milk advertisements.
+ 2. [633] A pizza is prepared with cheese, tomato sauce, and broccoli.
+ 3. [280] The dining table near the kitchen has a bowl of fruit on it.
+ 4. [75] Man preforming a trick with a disk toy.
+ 5. [16] A cat resting on an open laptop computer.
+ 6. [637] A man in blue shorts putting together a blue and purple kite on a blue towel at the beach.
+ 7. [566] Baseball game in large stadium with ball flying toward batter
+ 8. [268] a couple of pans you would use to pee in
+ 9. [977] A motorcycle and people looking a travel vehicles.
+10. [866] a burnt tea spoon sits on a wooden surface
+11. [610] A couple of silver cars parked around a fire hydrant.
+12. [40] A person on skis skiing down a mountain slope.
+13. [780] A group of families with lots of children in a park.
+14. [400] A picture of people is on the floor near a urinal.
+15. [549] Someone about to cut and birthday cake with blue and yellow frosting.
+16. [306] A group of people on snow shoes posing for a photo.
+17. [916] Two planes are close together in the sky.
+18. [2] Bedroom scene with a bookcase, blue comforter and window.
+19. [872] A sign on the side of a busy street outside a shopping center
+20. [827] A baby cow standing in a pen next to another cow.
+21. [34] A cat observing a computer screen next to a laptop and a cordless phone.
+22. [680] A family standing next to each other while holding frisbees.
+23. [745] A painting of a man smiling behind a table with fruit
+24. [814] A guy on a surf board in the water.
+25. [651] there are three vases made of clay on a table
+26. [506] A table topped with wooden combs and plastic display cases.
+27. [175] Giraffes in their wood and grass zoo enclosure
+28. [179] A man flying through the air while riding a snowboard.
+29. [735] Twp cake pans sitting and cooling on the stove
+30. [844] A young man standing on top of a tennis court holding a racquet.
+31. [564] A BBQ topped with lots of sausages sitting side by side.
+32. [508] Small group with hand held video controllers interacting with out of frame screen.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use byte-model, please cite it as below."
+title: "byte-model: text-to-image from raw bytes"
+authors:
+  - name: "The byte-model authors"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Emad-log/byte-model-1b"
+keywords:
+  - text-to-image
+  - byte-level
+  - tokenizer-free
+  - autoregressive

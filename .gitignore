@@ -1,0 +1,22 @@
+# weights and outputs (download weights separately; see README)
+weights/
+samples/
+*.safetensors
+*.pt
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

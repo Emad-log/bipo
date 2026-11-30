@@ -1,0 +1,7 @@
+# Exact versions this release was tested with (Python 3.13; these pins need Python 3.12+).
+# `pip install -e .` instead uses looser ranges (Python 3.10+). On CPU-only machines you can get a smaller torch from
+# https://download.pytorch.org/whl/cpu; any CUDA build of the same torch version works on GPU.
+torch==2.11.0
+numpy==2.5.5
+pillow==13.0.0
+safetensors==0.8.0

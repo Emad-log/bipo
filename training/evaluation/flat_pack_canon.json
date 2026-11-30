@@ -1,0 +1,17 @@
+{
+ "source": "October COCO pack on the box vs flat COCO-main data_manifest (raw sha256 verified equal at creation)",
+ "flat_manifest_keys": [
+  "captions.json",
+  "splits.npz",
+  "train72.npy",
+  "val72.npy"
+ ],
+ "canonical": {
+  "captions.json": "35f48065d15bf655df99e6b11d6a75964af168dfc32980f1e1e512948625331b",
+  "splits.npz": "b3c7936cca67df3782fe9c782f9fe26e28bfb0636e87c05b65f0d5cc3a8b553f"
+ },
+ "raw_sha256_from_manifest": {
+  "captions.json": "8e75622b4f267e4b24e3d05219c311d6afdd890c295300d9baa59ea0159432c2",
+  "splits.npz": "1d0f3df72bd386fd729dda7e2d24b8fb2cfeb8285a1e6e55340c379278f345ef"
+ }
+}

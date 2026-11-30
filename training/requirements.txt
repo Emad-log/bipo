@@ -1,0 +1,9 @@
+# Extra packages for the training pipeline, the scorer and the memorization check (on top of ../requirements.txt).
+# Pinned versions are known to work.
+scipy
+pyarrow
+open_clip_torch==4.2.2
+pytorch-fid
+timm==1.0.31
+ftfy
+regex

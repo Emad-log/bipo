@@ -1,6 +1,6 @@
 # byte-model
 
-**A 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. No tokenizer, no text encoder, no VAE, no diffusion.**
+**A 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. No learned tokenizer or codebook, no text encoder, no VAE, no diffusion. The global model groups image bytes into fixed 4x4 patches, as in MegaByte.**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/byte-model-1b/blob/main/notebooks/byte_model_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbyte--model--1b-yellow)](https://huggingface.co/emadgg/byte-model-1b)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -8,7 +8,7 @@
 
 ![Selected samples from byte-model 1B](assets/selected-clip.png)
 
-<sub>Selected samples, chosen by highest CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls), then preferred for visual realism and topic variety. 64x64, shown 4x with nearest-neighbour upscaling. A random, uncurated grid: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
+<sub>Selected samples, chosen by CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls): picked from the top of the ranking (ranks 7 to 119) for visual realism and topic variety; 13 at cfg 3 and 3 at cfg 6. 64x64, shown 4x with nearest-neighbour upscaling. An uncurated grid of the first 16 test captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
 
 ## What it is
 

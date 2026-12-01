@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Byte layout + fast sampler for the byte-level text-to-image run.
 
-One sequence, one vocabulary (256 byte values), no tokenizer / codec / pretrained parts:
+One sequence, one vocabulary (256 byte values), no learned tokenizer, codec or outside pretrained parts:
     [PAD x (CAP_MAX - len)] [caption UTF-8 bytes] [SEP] [64*64*3 raw RGB bytes, raster order or bottom_up (rows reversed), see to_stream]
 (Layout below adds two optional variants: caption repeat, and thumbnail first = [cap block][8x8 RGB thumbnail][SEP][image].)
 Captions are variable length and LEFT-padded with NUL so the image always starts at the same position

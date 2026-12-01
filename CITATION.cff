@@ -10,5 +10,5 @@ repository-code: "https://github.com/Emad-log/byte-model-1b"
 keywords:
   - text-to-image
   - byte-level
-  - tokenizer-free
+  - no-learned-tokenizer
   - autoregressive

@@ -1,6 +1,6 @@
 # Training data and attribution
 
-The released weights were trained from scratch (no pretrained components) on 22,959,181 image-caption pairs from four
+The released weights were trained from scratch (no pretrained components in the network) on 22,959,181 image-caption pairs from four
 public sources. The model saw about 70 million images in total (about 3 passes over the data).
 
 | source | training rows | images | captions | terms |

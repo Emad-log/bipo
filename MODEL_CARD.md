@@ -2,7 +2,7 @@
 
 ![Selected samples from byte-model 1B](assets/selected-clip.png)
 
-Selected samples, chosen by highest CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls), then preferred for visual realism and topic variety. 64x64, shown enlarged with nearest-neighbour upscaling. A random, uncurated grid: [assets/uncurated-32.png](assets/uncurated-32.png).
+Selected samples, chosen by CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls): picked from the top of the ranking (ranks 7 to 119) for visual realism and topic variety; 13 at cfg 3 and 3 at cfg 6. 64x64, shown enlarged with nearest-neighbour upscaling. An uncurated grid of the first 16 test captions: [assets/uncurated-32.png](assets/uncurated-32.png).
 
 ## Summary
 
@@ -13,7 +13,7 @@ Selected samples, chosen by highest CLIP caption-match score from 2,048 generate
 | input / output | caption as raw UTF-8 bytes (max 128) -> 8x8 thumbnail bytes -> 64x64 RGB bytes |
 | architecture | decoder-only autoregressive transformer over bytes: global transformer (d=2016, 19 layers, 21 heads) over 578 positions (322 caption/thumbnail bytes + 256 blocks of 4x4 pixels), plus a local decoder (d=384, 2 layers) that writes the 48 bytes of each block |
 | parameters | 969,833,952 |
-| vocabulary | 256 byte values. No tokenizer, no text encoder, no VAE / VQ codebook, no diffusion |
+| vocabulary | 256 byte values. No learned tokenizer or codebook, no text encoder, no VAE or VQ, no diffusion. The global model groups image bytes into fixed 4x4 patches, as in MegaByte. |
 | pretrained components | none in the model (but ~39% of training captions were machine-written, see Data) |
 | weights | EMA (decay 0.999) at step 1,093,750, stored in bfloat16 (1.94 GB) |
 | license | weights: CC BY-NC 4.0 ([WEIGHTS_LICENSE](WEIGHTS_LICENSE)); code: MIT ([LICENSE](LICENSE)) |
@@ -21,7 +21,7 @@ Selected samples, chosen by highest CLIP caption-match score from 2,048 generate
 
 ## Intended use
 
-Research on tokenizer-free and byte-level generative models, autoregressive image modelling, and data / memorization
+Research on byte-level generative models (no learned tokenizer or codebook), autoregressive image modelling, and data / memorization
 studies. Education and demos. **Not** intended for commercial use (license), for producing realistic images of real,
 identifiable people, or for any decision-making about people.
 

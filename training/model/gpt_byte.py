@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GPTByte: a clean decoder-only transformer over raw bytes.
 
-Purity: vocab is the 256 byte values, no tokenizer, no modality tokens, no
+Purity: vocab is the 256 byte values, no learned tokenizer or codebook, no modality tokens, no
 per-modality machinery. Position handling is the only arm we vary:
   pos_type="rope"     -> rotary embeddings (main arm)
   pos_type="learned"  -> learned absolute positions (side arm, iGPT-style)

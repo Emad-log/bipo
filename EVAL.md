@@ -21,13 +21,13 @@ These FIDs are at 64x64 with n=1,024. They are **not comparable** to published C
 | model | params | architecture | training data | images seen | compute | val image bits/byte | FID cfg3 / cfg6 | CLIP R@1 cfg3 / cfg6 |
 |---|---:|---|---|---:|---|---:|---|---|
 | **BIPO-1B (this release)** | 970M | 4x4-pixel block patches (578 global positions) | COCO + CC3M + CC12M + Megalith-10m | 70M | 8 GPUs, ~2 days, ~$262 | **3.066** | **46.6 ± 0.9 / 49.8 ± 1.1** | **0.888 / 0.919** |
-| earlier 400M run | 400M | 12-byte patches (~1,350 global positions) | COCO + CC3M | 10M | ~$88 | 3.129 | 84.6 / 75.6 | 0.480 / 0.551 |
-| earlier 91M run, 10M images | 91M | 12-byte patches | COCO + CC3M | 10M | ~$28 | 3.169 | 111.9 / 96.6 | 0.333 / 0.412 |
+| earlier 400M run | 400M | 12-byte patches (~1,350 global positions) | COCO + CC3M | 10M | ~$88 | 3.108 | 84.6 / 75.6 | 0.480 / 0.551 |
+| earlier 91M run, 10M images | 91M | 12-byte patches | COCO + CC3M | 10M | ~$28 | 3.161 | 111.9 / 96.6 | 0.333 / 0.412 |
 | earlier 91M run, COCO only | 91M | 12-byte patches | COCO | 0.9M | ~$9 | 3.260 | 75.6 / 77.2 | 0.446 / 0.480 |
 | GLIDE (filtered) base 64px, outside reference | 385M | pixel diffusion + text transformer | OpenAI filtered web set (no people) | n/a | n/a | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | | | | | floor 39.1 | 0.902 |
 
-FID standard errors for the earlier rows were about 1 to 1.5. Only the 1B weights are released.
+FID standard errors for the earlier rows were about 1 to 1.5. Only the 1B weights are released. The 91M 10M-image and 400M val bits/byte are at their lowest-bpd checkpoints (6.67M and 5.0M images); at the end of those runs they were 3.169 and 3.129. The $262 figure is GPU time for the 1B run (about $270 including storage and setup). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 Notes and caveats:
 
@@ -40,7 +40,7 @@ Notes and caveats:
 - **GLIDE is a reference point, not a matched baseline.** It is pixel-space diffusion with a learned text encoder, trained
   on a different dataset with people filtered out, while many COCO captions show people. BIPO-1B also trained on
   COCO train (2% of each epoch, so each COCO train image was seen about 12 times), and GLIDE never saw COCO; that favours
-  BIPO-1B on COCO FID. We ran the official filtered base model (100 respaced steps, guidance 3 and 6, one sample per
+  BIPO-1B on COCO FID. We do not claim to have matched or beaten GLIDE. We ran the official filtered base model (100 respaced steps, guidance 3 and 6, one sample per
   caption) through the same scorer on a rebuilt copy of the eval pack: the captions and FID reference images are identical
   (checked by hash), and re-scoring the 1B's saved samples on that pack reproduced its R@1 exactly. GLIDE's FID floor on
   that pack was 39.5 vs 39.1. The GLIDE sampling script is not part of this repo.

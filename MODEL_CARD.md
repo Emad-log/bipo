@@ -15,8 +15,8 @@ A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 p
 | input / output | caption as raw UTF-8 bytes (max 128) -> 8x8 thumbnail bytes -> 64x64 RGB bytes |
 | architecture | decoder-only autoregressive transformer over bytes: global transformer (d=2016, 19 layers, 21 heads) over 578 positions (322 caption/thumbnail bytes + 256 blocks of 4x4 pixels), plus a local decoder (d=384, 2 layers) that writes the 48 bytes of each block |
 | parameters | 969,833,952 |
-| vocabulary | 256 byte values. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook and no outside pretrained weights; inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each). No text encoder, VAE, VQ or diffusion. |
-| pretrained components | none in the model (but ~39% of training captions were machine-written, see Data) |
+| vocabulary | 256 byte values. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook and no outside pretrained weights in the model; inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each). It is a patch-level autoregressive transformer with an exact byte-level head and an 8x8 sketch prefix. No text encoder, VAE, VQ or diffusion. |
+| pretrained components | none in the model (but ~39% of training captions were written by Florence-2, see Data) |
 | weights | EMA (decay 0.999) at step 1,093,750, stored in bfloat16 (1.94 GB) |
 | license | weights: CC BY-NC 4.0 ([WEIGHTS_LICENSE](WEIGHTS_LICENSE)); code: MIT ([LICENSE](LICENSE)) |
 | released | 2026 |
@@ -55,7 +55,8 @@ about 33 s in fp32 and about 10 GB of RAM.
   alone on COCO, then used to warm-start the full model; the image-block parts started from random. No outside weights.
 - **Checkpoint:** the final EMA weights (step 1,093,750), not selected on any eval.
 - **Compute:** 8 GPUs (H200, part of the run on B300), about 2 days wall clock including 3 preemptions, about $262 of
-  GPU time (about $270 including storage and setup).
+  GPU time on this run (about $270 including storage and setup). The project has used about $1,446 of rented
+  GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 ## Evaluation
 

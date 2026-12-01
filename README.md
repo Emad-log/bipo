@@ -2,7 +2,7 @@
 
 A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes.
 
-**BIPO (Bytes In, Pixels Out).** Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
+**BIPO (Bytes In, Pixels Out).** A patch-level autoregressive transformer with an exact byte-level head and an 8x8 sketch prefix. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights in the model. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-yellow.svg)](https://huggingface.co/spaces/emadgg/bipo-demo)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -46,12 +46,12 @@ No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (free T4), or the [
 
 This is a 64-pixel existence proof and a cost study. It shows that a from-scratch
 model, reading raw caption bytes and writing raw pixel bytes, can make recognisable
-photos at this size, for about $262 of GPU time.
+photos at this size, for about $262 of GPU time on the 1B run (about $1,446 of rented GPU time for the project since October 4, plus $170 to $200 in September with some costs unrecorded).
 
 It is not a photorealistic image generator, and it is not a claim that bytes beat
 image tokens or latent models. We did not run that comparison. Faces, hands, small
 objects and text are not reliable at 64 pixels. About 39% of the training captions
-were machine-written.
+were written by Florence-2.
 
 ## How it works
 
@@ -87,7 +87,7 @@ On 1,024 held-out COCO test captions, one sample each. FID is at 64x64 against 4
 | GLIDE (filtered) base 64px, same scorer | 385M | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | 39.1 (floor) | 0.902 (ceiling) |
 
-BIPO-1B was trained for about $262 of GPU time (about $270 including storage and setup).
+BIPO-1B was trained for about $262 of GPU time (about $270 including storage and setup). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 About 39% of the training captions were written by Florence-2 (the network itself has no pretrained parts). GLIDE is a reference, not a matched baseline: it was trained without people and, by its authors' account, not on COCO, while BIPO-1B saw each COCO train image about 12 times. These numbers do not show that bytes beat tokens. CLIP R@1 is saturated at cfg 6, 64px FID with 1,024 samples is not comparable to published FID-30k, and there was one training seed.
 

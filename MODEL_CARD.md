@@ -2,7 +2,7 @@
 
 ![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
-Selected samples from the locked evaluation (2,048 images, one try each, no re-rolls), ranked by CLIP caption-match then picked by eye for how they look (a few garbled faces were dropped). 64x64, shown enlarged. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).
+Selected samples from the locked evaluation (2,048 images, one try each, no re-rolls), picked by eye from contact sheets of all 2,048 images. CLIP was not used for this selection. 64x64, shown enlarged. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).
 
 ## Summary
 

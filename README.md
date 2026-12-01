@@ -8,7 +8,7 @@
 
 ![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
-<sub>Selected samples from the locked evaluation (2,048 images: 1,024 COCO test captions at cfg 3 and 6, seed 1234, one try each, no re-rolls). Ranked by CLIP caption-match, then picked by eye for how they look and for topic variety (a few garbled faces were dropped). 64x64, shown 5x with nearest-neighbour upscaling. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
+<sub>Selected samples from the locked evaluation (2,048 images: 1,024 COCO test captions at cfg 3 and 6, seed 1234, one try each, no re-rolls). Picked by eye from contact sheets of all 2,048 images, for how they look and for topic variety. CLIP was not used for this selection. 64x64, shown 5x with nearest-neighbour upscaling. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
 
 ## What it is
 

@@ -27,7 +27,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/Emad-log/byte-model-1b"
 Issues = "https://github.com/Emad-log/byte-model-1b/issues"
-Weights = "https://huggingface.co/emadgee/byte-model-1b"
+Weights = "https://huggingface.co/emadgg/byte-model-1b"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]

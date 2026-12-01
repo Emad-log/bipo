@@ -1,6 +1,6 @@
 # What worked, what didn't
 
-byte-model went through about two months of small experiments (CIFAR-10, 3dshapes, COCO, birds) before the 1B run.
+BIPO went through about two months of small experiments (CIFAR-10, 3dshapes, COCO, birds) before the 1B run.
 Most ideas failed. This is the short, honest list. Costs are rented-GPU dollars.
 
 ## What worked

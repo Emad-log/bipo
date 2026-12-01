@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sample the locked eval set with the released weights, in the format score_point.py reads.
 
-    python training/evaluation/sample_released.py --weights weights/byte-model-1b-ema-step1093750.safetensors \
+    python training/evaluation/sample_released.py --weights weights/bipo-1b-ema-step1093750.safetensors \
         --evalset eval/coco_test_1024.json --out runs/eval/samples
 
 Writes samples-final-cfg{3,6}-s1234.npz (images uint8 (N,64,64,3), thumbs (N,8,8,3), captions, idx). Batches are seeded per
@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bytemodel import generate, load  # noqa: E402
+from bipo import generate, load  # noqa: E402
 
 
 def main():

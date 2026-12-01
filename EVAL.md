@@ -1,6 +1,6 @@
 # Evaluation
 
-All numbers below come from one locked protocol, applied the same way to every byte-model run and to the outside
+All numbers below come from one locked protocol, applied the same way to every run in this project and to the outside
 reference. Raw outputs for the 1B are in [`eval/results/`](eval/results).
 
 ## Protocol
@@ -20,10 +20,10 @@ These FIDs are at 64x64 with n=1,024. They are **not comparable** to published C
 
 | model | params | architecture | training data | images seen | compute | val image bits/byte | FID cfg3 / cfg6 | CLIP R@1 cfg3 / cfg6 |
 |---|---:|---|---|---:|---|---:|---|---|
-| **byte-model 1B (this release)** | 970M | 4x4-pixel block patches (578 global positions) | COCO + CC3M + CC12M + Megalith-10m | 70M | 8 GPUs, ~2 days, ~$262 | **3.066** | **46.6 ± 0.9 / 49.8 ± 1.1** | **0.888 / 0.919** |
-| byte-model 400M (earlier run) | 400M | 12-byte patches (~1,350 global positions) | COCO + CC3M | 10M | ~$88 | 3.129 | 84.6 / 75.6 | 0.480 / 0.551 |
-| byte-model 91M, 10M images | 91M | 12-byte patches | COCO + CC3M | 10M | ~$28 | 3.169 | 111.9 / 96.6 | 0.333 / 0.412 |
-| byte-model 91M, COCO only | 91M | 12-byte patches | COCO | 0.9M | ~$9 | 3.260 | 75.6 / 77.2 | 0.446 / 0.480 |
+| **BIPO-1B (this release)** | 970M | 4x4-pixel block patches (578 global positions) | COCO + CC3M + CC12M + Megalith-10m | 70M | 8 GPUs, ~2 days, ~$262 | **3.066** | **46.6 ± 0.9 / 49.8 ± 1.1** | **0.888 / 0.919** |
+| earlier 400M run | 400M | 12-byte patches (~1,350 global positions) | COCO + CC3M | 10M | ~$88 | 3.129 | 84.6 / 75.6 | 0.480 / 0.551 |
+| earlier 91M run, 10M images | 91M | 12-byte patches | COCO + CC3M | 10M | ~$28 | 3.169 | 111.9 / 96.6 | 0.333 / 0.412 |
+| earlier 91M run, COCO only | 91M | 12-byte patches | COCO | 0.9M | ~$9 | 3.260 | 75.6 / 77.2 | 0.446 / 0.480 |
 | GLIDE (filtered) base 64px, outside reference | 385M | pixel diffusion + text transformer | OpenAI filtered web set (no people) | n/a | n/a | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | | | | | floor 39.1 | 0.902 |
 
@@ -38,9 +38,9 @@ Notes and caveats:
   12-byte patches), data (adds CC12M and Megalith-10m) and length (7x more images). The table shows where each run landed,
   not which change mattered.
 - **GLIDE is a reference point, not a matched baseline.** It is pixel-space diffusion with a learned text encoder, trained
-  on a different dataset with people filtered out, while many COCO captions show people. byte-model also trained on
+  on a different dataset with people filtered out, while many COCO captions show people. BIPO-1B also trained on
   COCO train (2% of each epoch, so each COCO train image was seen about 12 times), and GLIDE never saw COCO; that favours
-  byte-model on COCO FID. We ran the official filtered base model (100 respaced steps, guidance 3 and 6, one sample per
+  BIPO-1B on COCO FID. We ran the official filtered base model (100 respaced steps, guidance 3 and 6, one sample per
   caption) through the same scorer on a rebuilt copy of the eval pack: the captions and FID reference images are identical
   (checked by hash), and re-scoring the 1B's saved samples on that pack reproduced its R@1 exactly. GLIDE's FID floor on
   that pack was 39.5 vs 39.1. The GLIDE sampling script is not part of this repo.
@@ -97,7 +97,7 @@ python training/data/coco64.py pack --train-zip train2017.zip --val-zip val2017.
 python training/data/coco64.py verify data/coco
 
 # 2) Sample the 1,024 locked captions at cfg 3 and 6 (lower --batch on GPUs with less than 40 GB)
-python training/evaluation/sample_released.py --weights weights/byte-model-1b-ema-step1093750.safetensors \
+python training/evaluation/sample_released.py --weights weights/bipo-1b-ema-step1093750.safetensors \
     --evalset eval/coco_test_1024.json --out runs/eval/samples --batch 64
 
 # 3) Score: CLIP R@1 (and the real-photo ceiling) + FID at 64px with bootstrap SE

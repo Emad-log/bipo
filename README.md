@@ -1,12 +1,12 @@
-# byte-model
+# BIPO
 
-**A 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. No learned tokenizer or codebook, no text encoder, no VAE, no diffusion. The global model groups image bytes into fixed 4x4 patches, as in MegaByte.**
+**BIPO (Bytes In, Pixels Out) is a 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4 patches.**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/byte-model-1b/blob/main/notebooks/byte_model_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbyte--model--1b-yellow)](https://huggingface.co/emadgg/byte-model-1b)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
 
-![Selected samples from byte-model 1B](assets/selected-clip.png)
+![Selected samples from BIPO-1B](assets/selected-clip.png)
 
 <sub>Selected samples, chosen by CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls): picked from the top of the ranking (ranks 7 to 119) for visual realism and topic variety; 13 at cfg 3 and 3 at cfg 6. 64x64, shown 4x with nearest-neighbour upscaling. An uncurated grid of the first 16 test captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
 
@@ -34,9 +34,9 @@ caption) is used at sampling time.
 ## Quickstart
 
 ```bash
-git clone https://github.com/Emad-log/byte-model-1b && cd byte-model-1b
+git clone https://github.com/Emad-log/bipo && cd bipo
 pip install -e . && bash scripts/download_weights.sh      # 1.9 GB of weights, checksum-verified
-bytemodel-sample "A red double decker bus driving down a city street." "A man surfing on a large wave in the ocean."
+bipo-sample "A red double decker bus driving down a city street." "A man surfing on a large wave in the ocean."
 ```
 
 Images land in `samples/`. Useful flags: `--cfg 6` (follow the caption harder), `--seed N`, `--device cpu`.
@@ -49,15 +49,15 @@ In Python:
 
 ```python
 import torch
-from bytemodel import load, generate
-model = load("weights/byte-model-1b-ema-step1093750.safetensors", "cuda", torch.bfloat16)  # fp32 on older GPUs / CPU
+from bipo import load, generate
+model = load("weights/bipo-1b-ema-step1093750.safetensors", "cuda", torch.bfloat16)  # fp32 on older GPUs / CPU
 images, thumbnails = generate(model, ["A plate of food with broccoli and rice."], cfg=3.0, seed=1234)
 # images: uint8 numpy array, shape (1, 64, 64, 3)
 ```
 
 Images depend on the seed and on which other captions share the batch.
 
-No GPU? Use the [Colab notebook](notebooks/byte_model_colab.ipynb) (free T4).
+No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (free T4).
 
 ## Results
 
@@ -66,18 +66,18 @@ On 1,024 held-out COCO test captions, one sample each. FID is at 64x64 against 4
 
 | model | params | images seen | FID cfg3 / cfg6 (lower is better) | CLIP R@1 cfg3 / cfg6 |
 |---|---:|---:|---|---|
-| **byte-model 1B** | 970M | 70M | **46.6 / 49.8** | **0.888 / 0.919** |
-| byte-model 400M (earlier run) | 400M | 10M | 84.6 / 75.6 | 0.480 / 0.551 |
-| byte-model 91M (earlier run) | 91M | 10M | 111.9 / 96.6 | 0.333 / 0.412 |
+| **BIPO-1B** | 970M | 70M | **46.6 / 49.8** | **0.888 / 0.919** |
+| earlier 400M run | 400M | 10M | 84.6 / 75.6 | 0.480 / 0.551 |
+| earlier 91M run | 91M | 10M | 111.9 / 96.6 | 0.333 / 0.412 |
 | GLIDE (filtered) base 64px, same scorer | 385M | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | 39.1 (floor) | 0.902 (ceiling) |
 
 Please read these with the caveats:
 
 - **About 39% of the training captions were written by a model.** The Megalith-10m captions come from the Florence-2
-  captioner. The byte-model network has no pretrained parts, but its training text partly does. See [DATA.md](DATA.md).
+  captioner. The BIPO-1B network has no pretrained parts, but its training text partly does. See [DATA.md](DATA.md).
 - **GLIDE is a reference, not a matched baseline.** It was trained on different data (people filtered out, while many
-  COCO captions show people) and never saw COCO, while byte-model saw each COCO train image about 12 times. We did not
+  COCO captions show people) and never saw COCO, while BIPO-1B saw each COCO train image about 12 times. We did not
   train a tokenized model with the same data and compute, so these numbers do not show bytes beat tokens; they show
   bytes work at this scale.
 - **CLIP R@1 is saturated:** cfg 6 matches real photos on this test, so it cannot rank better models.
@@ -127,7 +127,7 @@ autoguidance, augmentations and 128px at small scale. The full list, including p
 
 ## Related work
 
-byte-model builds on byte-level and pixel-level autoregressive modelling:
+BIPO builds on byte-level and pixel-level autoregressive modelling:
 [PixelCNN / PixelRNN](https://arxiv.org/abs/1601.06759) and [Image GPT](https://openai.com/index/image-gpt/) (pixels as a sequence),
 [Reed et al. 2017](https://arxiv.org/abs/1703.03664) (text-to-image with raw pixels and a text encoder),
 [MegaByte](https://arxiv.org/abs/2305.07185) (patch-level global model + local byte decoder),
@@ -139,7 +139,7 @@ no pretrained parts in the model, at about 1B parameters.
 ## Repository layout
 
 ```
-bytemodel/            standalone model + sampler (model.py) and the CLI (sample.py)
+bipo/            standalone model + sampler (model.py) and the CLI (sample.py)
 notebooks/            Colab demo
 scripts/              download_weights.sh (fetches and checksums the weights)
 tests/                fast model tests; parity test against the training code
@@ -155,11 +155,11 @@ Questions and problems: please open a GitHub issue.
 ## Citation
 
 ```bibtex
-@misc{bytemodel2026,
-  title        = {byte-model: Text-to-Image from Raw Bytes},
-  author       = {{The byte-model authors}},
+@misc{bipo2026,
+  title        = {BIPO: Bytes In, Pixels Out},
+  author       = {{The BIPO authors}},
   year         = {2026},
-  howpublished = {\url{https://github.com/Emad-log/byte-model-1b}},
+  howpublished = {\url{https://github.com/Emad-log/bipo}},
   note         = {1B-parameter byte-level autoregressive text-to-image model}
 }
 ```

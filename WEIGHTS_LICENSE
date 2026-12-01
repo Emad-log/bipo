@@ -1,9 +1,9 @@
-byte-model 1B weights: license
+BIPO-1B weights: license
 ==============================
 
-Copyright (c) 2026 The byte-model authors
+Copyright (c) 2026 The BIPO authors
 
-The byte-model 1B model weights (byte-model-1b-ema-step1093750.safetensors and
+The BIPO-1B model weights (bipo-1b-ema-step1093750.safetensors and
 its config.json) are licensed under the Creative Commons
 Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0), reproduced
 in full below and at https://creativecommons.org/licenses/by-nc/4.0/legalcode
@@ -22,7 +22,7 @@ Please also note (these are notices, not extra license terms):
 * The source code in this repository is licensed separately under the MIT
   License (see LICENSE).
 
-Attribution: "byte-model 1B, by The byte-model authors, licensed CC BY-NC 4.0".
+Attribution: "BIPO-1B, by The BIPO authors, licensed CC BY-NC 4.0".
 
 -------------------------------------------------------------------------------
 

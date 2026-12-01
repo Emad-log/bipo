@@ -3,7 +3,7 @@
 
 One GPTByte (vocab 256), one byte sequence per example:
     [NUL pad][caption UTF-8 bytes][\\n][12,288 raw RGB bytes]          (model/t2i_core.py)
-No learned tokenizer, VQ, VAE, codec or outside pretrained parts. The CNN judge is evaluation-only.
+Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer, VQ, VAE, codec or outside pretrained parts. The CNN judge is evaluation-only.
 Loss: next-byte CE on caption bytes + SEP + image bytes (--caption-weight, default 1.0; --image-only-loss sets 0).
 Classifier-free guidance: the caption is dropped (empty) with prob --cap-drop (default 0.12); evals sample with cfg.
 Same speed settings as train_v2: bf16 autocast, torch.compile, chosen SDPA backend, fused AdamW, TF32, data on GPU,

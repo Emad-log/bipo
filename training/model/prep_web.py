@@ -362,7 +362,7 @@ def fetch_image(url, timeout, max_bytes=8 << 20):
         u = urlparse(url)
         if u.scheme not in ("http", "https") or not _public_host(u.hostname or ""):
             return b""
-        req = urllib.request.Request(url, headers={"User-Agent": os.environ.get("PREP_UA", "byte-model-research/1.0 (img2dataset-compatible)")})
+        req = urllib.request.Request(url, headers={"User-Agent": os.environ.get("PREP_UA", "bipo-research/1.0 (img2dataset-compatible)")})
         with _OPENER.open(req, timeout=timeout) as r:
             b = r.read(max_bytes + 1)
         return b if 0 < len(b) <= max_bytes and (b[:3] == b"\xff\xd8\xff" or b[:4] in (b"\x89PNG", b"RIFF", b"GIF8")) else b""

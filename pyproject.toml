@@ -3,15 +3,15 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "bytemodel"
+name = "bipo"
 version = "1.0.0"
-description = "Text-to-image from raw bytes: caption bytes in, pixel bytes out, no tokenizer."
+description = "BIPO (Bytes In, Pixels Out): text-to-image from raw bytes. Tokenizer-free in the sense of MegaByte and BLT."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "The byte-model authors" }]
-keywords = ["text-to-image", "autoregressive", "byte-level", "no-learned-tokenizer", "transformer"]
+authors = [{ name = "The BIPO authors" }]
+keywords = ["text-to-image", "autoregressive", "byte-level", "tokenizer-free", "no-learned-tokenizer", "transformer"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -25,18 +25,18 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Emad-log/byte-model-1b"
-Issues = "https://github.com/Emad-log/byte-model-1b/issues"
-Weights = "https://huggingface.co/emadgg/byte-model-1b"
+Homepage = "https://github.com/Emad-log/bipo"
+Issues = "https://github.com/Emad-log/bipo/issues"
+Weights = "https://huggingface.co/emadgg/bipo-1b"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
 
 [project.scripts]
-bytemodel-sample = "bytemodel.sample:main"
+bipo-sample = "bipo.sample:main"
 
 [tool.setuptools]
-packages = ["bytemodel"]
+packages = ["bipo"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

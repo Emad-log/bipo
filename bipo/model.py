@@ -1,10 +1,10 @@
-"""byte-model 1B: one decoder-only transformer over raw bytes.
+"""BIPO-1B: one decoder-only transformer over raw bytes.
 
 Every training example is a single 12,610-byte stream::
 
     caption (128 bytes, UTF-8, left-padded with NUL) | "\\n" | 8x8 RGB thumbnail (192 bytes) | "\\n" | 64x64 RGB image (12,288 bytes)
 
-Every value is a byte (0..255). There is no learned tokenizer or codebook, no text encoder, no VAE, and no diffusion. The global model groups image bytes into fixed 4x4 patches, as in MegaByte.
+Every value is a byte (0..255). Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4 patches.
 
 Architecture (``arch = "hybblk"``):
 

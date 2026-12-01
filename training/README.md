@@ -4,9 +4,9 @@ This folder is the research code that trained the released 1B model, with unused
 polished training library: it grew over two months of experiments, uses environment variables heavily, and expects a
 multi-GPU Linux machine with large local disks. The comments are the original working notes (dates, design names like
 "D" or "M", references to pre-registered rules); they were trimmed but not rewritten. It is here so the run can be
-inspected and, with real effort, reproduced. For inference you only need [`bytemodel/`](../bytemodel).
+inspected and, with real effort, reproduced. For inference you only need [`bipo/`](../bipo).
 
-`tests/test_parity.py` checks that the standalone `bytemodel/model.py` and `model/hybrid_block.py` here give the same
+`tests/test_parity.py` checks that the standalone `bipo/model.py` and `model/hybrid_block.py` here give the same
 logits (to 1e-5) and identical samples. Extra packages for training and evaluation: [`requirements.txt`](requirements.txt).
 
 ## Layout

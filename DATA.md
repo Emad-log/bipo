@@ -1,6 +1,6 @@
 # Training data and attribution
 
-The released weights were trained from scratch (no pretrained components in the network) on 22,959,181 image-caption pairs from four
+The released BIPO-1B weights were trained from scratch (no pretrained components in the network) on 22,959,181 image-caption pairs from four
 public sources. The model saw about 70 million images in total (about 3 passes over the data).
 
 | source | training rows | images | captions | terms |
@@ -31,7 +31,7 @@ Per web source, 1,024 more rows were held out for validation and are not counted
 ## Things to know
 
 - **About 39% of training captions were written by a model, not a person.** The Megalith-10m captions come from
-  Florence-2. The byte-model network itself contains no pretrained parts, but a pretrained captioner shaped part of its
+  Florence-2. The BIPO-1B network itself contains no pretrained parts, but a pretrained captioner shaped part of its
   training text. Any claim of "no pretrained components" applies to the model, not to the data pipeline.
 - **Share-alike caveat.** The Megalith captions are licensed CC BY-SA 4.0. Whether model weights trained on CC BY-SA text are
   an "adapted work" that must carry a share-alike license is an open legal question. We release the weights under

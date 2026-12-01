@@ -1,4 +1,4 @@
-"""Parity check: the standalone ``bytemodel.model`` matches the research code in ``training/`` bit for bit on a small random
+"""Parity check: the standalone ``bipo.model`` matches the research code in ``training/`` bit for bit on a small random
 model (same state-dict keys, same teacher-forced logits, same samples). Set TRAIN_CODE to point at another copy."""
 import os
 import sys
@@ -17,7 +17,7 @@ os.environ.setdefault("BYTE_RES", "64")
 import hybrid_block as HK  # noqa: E402
 import t2i_core as TC  # noqa: E402
 
-import bytemodel.model as M  # noqa: E402
+import bipo.model as M  # noqa: E402
 
 MB = dict(d_global=96, n_global=2, h_global=4, d_local=32, n_local=2, h_local=2, patch=48)
 CAPS = ["a red bus on a street", "two dogs in the snow"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Memorisation check for the byte-model 1B (Nov 30 2026).
+"""Memorisation check for the BIPO-1B (Nov 30 2026).
 Queries: 1024 generated images at cfg3 + 1024 at cfg6 (the locked eval captions) + CONTROL = the 1024 real COCO test photos for the
 same captions (never trained on). For each query, nearest neighbours over EVERY training row (splits['train'], ~22.96M) by
 (1) CLIP ViT-B-32-quickgelu cosine (same CLIP as the eval) and (2) pixel distance on 32x32 RGB (center 64 crop, 2x2 avg).

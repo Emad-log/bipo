@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import torch
 
-import bytemodel.model as M
+import bipo.model as M
 
 TINY = dict(d_global=96, n_global=2, h_global=4, d_local=32, n_local=2, h_local=2, patch=48)
 

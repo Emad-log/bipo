@@ -2,7 +2,7 @@
 
 Example (weights in ./weights, see scripts/download_weights.sh)::
 
-    bytemodel-sample "A red double decker bus driving down a city street." "A man surfing on a large wave in the ocean."
+    bipo-sample "A red double decker bus driving down a city street." "A man surfing on a large wave in the ocean."
 
 Writes ``00.png, 01.png, ...`` (one per caption, upscaled 4x with nearest-neighbour) and ``grid.png`` to ``--out``.
 """
@@ -20,7 +20,7 @@ from PIL import Image
 from .model import CAP_MAX, encode_captions, generate, load
 
 DTYPES = {"fp32": torch.float32, "bf16": torch.bfloat16}
-DEFAULT_WEIGHTS = "weights/byte-model-1b-ema-step1093750.safetensors"
+DEFAULT_WEIGHTS = "weights/bipo-1b-ema-step1093750.safetensors"
 
 
 def default_device() -> str:
@@ -40,7 +40,7 @@ def native_bf16(device: str) -> bool:
 
 
 def parse_args(argv=None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(prog="bytemodel-sample", description="Draw 64x64 images from captions with byte-model.")
+    ap = argparse.ArgumentParser(prog="bipo-sample", description="Draw 64x64 images from captions with BIPO-1B.")
     ap.add_argument("captions", nargs="+", help=f"one or more captions (each at most {CAP_MAX} UTF-8 bytes, no newlines)")
     ap.add_argument("--weights", default=DEFAULT_WEIGHTS,
                     help=f"path to the .safetensors file; config.json must sit next to it (default: {DEFAULT_WEIGHTS})")

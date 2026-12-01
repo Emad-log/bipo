@@ -1,14 +1,14 @@
 # BIPO
 
-**BIPO (Bytes In, Pixels Out) is a 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4 patches.**
+**BIPO (Bytes In, Pixels Out) is a 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
 
-![Selected samples from BIPO-1B](assets/selected-clip.png)
+![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
-<sub>Selected samples, chosen by CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls): picked from the top of the ranking (ranks 7 to 119) for visual realism and topic variety; 13 at cfg 3 and 3 at cfg 6. 64x64, shown 4x with nearest-neighbour upscaling. An uncurated grid of the first 16 test captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
+<sub>Selected samples from the locked evaluation (2,048 images: 1,024 COCO test captions at cfg 3 and 6, seed 1234, one try each, no re-rolls). Ranked by CLIP caption-match, then picked by eye for how they look and for topic variety (a few garbled faces were dropped). 64x64, shown 5x with nearest-neighbour upscaling. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
 
 ## What it is
 
@@ -74,18 +74,7 @@ On 1,024 held-out COCO test captions, one sample each. FID is at 64x64 against 4
 
 BIPO-1B was trained for about $262 of GPU time (about $270 including storage and setup).
 
-Please read these with the caveats:
-
-- **About 39% of the training captions were written by a model.** The Megalith-10m captions come from the Florence-2
-  captioner. The BIPO-1B network has no pretrained parts, but its training text partly does. See [DATA.md](DATA.md).
-- **GLIDE is a reference, not a matched baseline.** It was trained on different data (people filtered out, while many
-  COCO captions show people) and never saw COCO, while BIPO-1B saw each COCO train image about 12 times. We did not
-  train a tokenized model with the same data and compute, so these numbers do not show bytes beat tokens; they show
-  bytes work at this scale.
-- **CLIP R@1 is saturated:** cfg 6 matches real photos on this test, so it cannot rank better models.
-- **64px FID with 1,024 samples** is not comparable to published 256px COCO FID-30k.
-- **One training seed, many changes at once.** Between rows, model size, architecture (the earlier runs used 12-byte
-  patches), data sources and training length all changed together.
+About 39% of the training captions were written by Florence-2 (the network itself has no pretrained parts). GLIDE is a reference, not a matched baseline: it was trained without people and, by its authors' account, not on COCO, while BIPO-1B saw each COCO train image about 12 times. These numbers do not show that bytes beat tokens. CLIP R@1 is saturated at cfg 6, 64px FID with 1,024 samples is not comparable to published FID-30k, and there was one training seed.
 
 <details>
 <summary>Same captions through training, and cfg 3 vs cfg 6</summary>
@@ -96,29 +85,16 @@ Please read these with the caveats:
 
 </details>
 
-## Does it copy its training data?
-
-We searched all 23 million training images for the closest match to each of the 2,048 generated eval images, using CLIP
-and pixel search, re-scored with DINOv2. As a control we did the same for the 1,024 real test photos (never trained on).
-
-**No near-copies.** The generated images are slightly *less* similar to the training set than real unseen photos
-(median best-match DINOv2 similarity 0.64 to 0.67 vs 0.69; max 0.91 vs 1.00). Below are the 16 most training-like
-generated images (left of each pair) next to their closest training image (right): same kind of scene, different photo.
-(The training images shown belong to their owners; their source dataset is printed under each.)
-
-![The 16 most training-like generated images next to their nearest training images](assets/memorization-check.png)
-
-**One overlap:** one of the 1,024 COCO test photos (from COCO val2017) has an exact duplicate among the COCO train2017
-images we trained on. The effect on scores is negligible, but you should know. Details: [EVAL.md](EVAL.md#memorization-check).
-
 ## Limitations
 
 - 64x64 only: faces, hands, small objects and text are not legible.
 - Captions up to 128 bytes; short, COCO-style English descriptions work best. Counting, left/right and negation are unreliable.
 - It never saw captions pairing green+bus, blue+train, white+horse or red+truck (held out on purpose).
-- Sampling is sequential, byte by byte (KV-cached); much slower than a diffusion model of similar size at this resolution.
+- Sampling is sequential, byte by byte (KV-cached).
 - Trained on minimally filtered web data: expect web biases and stereotypes. No safety filter is built in.
 - One training run, no human evaluation, no bias evaluation. More in the [model card](MODEL_CARD.md).
+
+A search of all 23M training images found no near-copies among the 2,048 evaluation samples (details in [EVAL.md](EVAL.md#memorization-check)).
 
 ## What we learned
 
@@ -174,5 +150,4 @@ Please also cite the datasets listed in [DATA.md](DATA.md).
 - **Weights:** CC BY-NC 4.0 (research and other non-commercial use, with attribution), see [WEIGHTS_LICENSE](WEIGHTS_LICENSE).
 - **Training data:** third-party datasets with their own terms, including CC BY-SA 4.0 machine captions. See [DATA.md](DATA.md).
 - **COCO captions** in `eval/coco_test_1024.json` and `assets/uncurated-32-captions.txt` are from COCO Captions, CC BY 4.0.
-- **Figures** in `assets/` show model outputs (same terms as the weights), except the right-hand training images in
-  `memorization-check.png`, which belong to their owners and are shown for research comparison.
+- **Figures** in `assets/` show model outputs (same terms as the weights). The comparison photos in `memorization-check.png` (linked from [EVAL.md](EVAL.md#memorization-check)) belong to their owners.

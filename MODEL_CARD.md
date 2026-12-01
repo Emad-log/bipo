@@ -1,8 +1,8 @@
 # Model card: BIPO-1B
 
-![Selected samples from BIPO-1B](assets/selected-clip.png)
+![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
-Selected samples, chosen by CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls): picked from the top of the ranking (ranks 7 to 119) for visual realism and topic variety; 13 at cfg 3 and 3 at cfg 6. 64x64, shown enlarged with nearest-neighbour upscaling. An uncurated grid of the first 16 test captions: [assets/uncurated-32.png](assets/uncurated-32.png).
+Selected samples from the locked evaluation (2,048 images, one try each, no re-rolls), ranked by CLIP caption-match then picked by eye for how they look (a few garbled faces were dropped). 64x64, shown enlarged. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).
 
 ## Summary
 
@@ -13,7 +13,7 @@ Selected samples, chosen by CLIP caption-match score from 2,048 generated images
 | input / output | caption as raw UTF-8 bytes (max 128) -> 8x8 thumbnail bytes -> 64x64 RGB bytes |
 | architecture | decoder-only autoregressive transformer over bytes: global transformer (d=2016, 19 layers, 21 heads) over 578 positions (322 caption/thumbnail bytes + 256 blocks of 4x4 pixels), plus a local decoder (d=384, 2 layers) that writes the 48 bytes of each block |
 | parameters | 969,833,952 |
-| vocabulary | 256 byte values. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook and no outside pretrained weights; inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4 patches. No text encoder, VAE, VQ or diffusion. |
+| vocabulary | 256 byte values. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook and no outside pretrained weights; inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each). No text encoder, VAE, VQ or diffusion. |
 | pretrained components | none in the model (but ~39% of training captions were machine-written, see Data) |
 | weights | EMA (decay 0.999) at step 1,093,750, stored in bfloat16 (1.94 GB) |
 | license | weights: CC BY-NC 4.0 ([WEIGHTS_LICENSE](WEIGHTS_LICENSE)); code: MIT ([LICENSE](LICENSE)) |
@@ -65,8 +65,7 @@ real photos FID floor 39.1, R@1 0.902):
 | cfg 3 | 46.6 ± 0.9 | 0.888 |
 | cfg 6 | 49.8 ± 1.1 | 0.919 |
 
-COCO val image bits per byte (image given the true caption and thumbnail): 3.066. Memorization check over all 23M
-training images: no near-copies; generated images are less similar to the training set than real unseen photos. Full protocol, caveats and reproduction: [EVAL.md](EVAL.md).
+COCO val image bits per byte (image given the true caption and thumbnail): 3.066. A search of all 23M training images found no near-copies among the 2,048 eval samples. Full protocol, caveats and reproduction: [EVAL.md](EVAL.md).
 
 ## Limitations
 

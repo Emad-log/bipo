@@ -20,3 +20,7 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# local backups, never commit
+*.bak
+*.bak-*

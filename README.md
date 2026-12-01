@@ -6,9 +6,9 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
 
-![16 samples from byte-model 1B](assets/hero.png)
+![Selected samples from byte-model 1B](assets/selected-clip.png)
 
-<sub>16 of the 1,024 held-out COCO test captions, picked for variety. One sample per caption (seed 1234, cfg 3), no re-rolls. Shown 3x with nearest-neighbour upscaling. Random, unpicked samples: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
+<sub>Selected samples, chosen by highest CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls), then preferred for visual realism and topic variety. 64x64, shown 4x with nearest-neighbour upscaling. A random, uncurated grid: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
 
 ## What it is
 

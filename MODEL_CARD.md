@@ -1,5 +1,9 @@
 # Model card: byte-model 1B
 
+![Selected samples from byte-model 1B](assets/selected-clip.png)
+
+Selected samples, chosen by highest CLIP caption-match score from 2,048 generated images (1,024 locked COCO test captions at cfg 3 and 6, seed 1234, one sample each, no re-rolls), then preferred for visual realism and topic variety. 64x64, shown enlarged with nearest-neighbour upscaling. A random, uncurated grid: [assets/uncurated-32.png](assets/uncurated-32.png).
+
 ## Summary
 
 | | |

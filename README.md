@@ -1,35 +1,17 @@
 # BIPO
 
-**BIPO (Bytes In, Pixels Out) is a 1B-parameter transformer that reads a caption as raw UTF-8 bytes and writes a 64x64 image as raw RGB bytes. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).**
+A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b)
+**BIPO (Bytes In, Pixels Out).** Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-yellow.svg)](https://huggingface.co/spaces/emadgg/bipo-demo)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
+[![Paper (PDF)](https://img.shields.io/badge/paper-PDF-red.svg)](paper/BIPO-paper.pdf)
 
 ![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
 <sub>Selected samples from the locked evaluation (2,048 images: 1,024 COCO test captions at cfg 3 and 6, seed 1234, one try each, no re-rolls). Picked by eye from contact sheets of all 2,048 images, for how they look and for topic variety. CLIP was not used for this selection. 64x64, shown 5x with nearest-neighbour upscaling. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).</sub>
-
-## What it is
-
-Every training example is one sequence of 12,610 bytes, and the model learns to predict the next byte:
-
-```
-[ caption: 128 bytes, UTF-8, left-padded ] \n [ 8x8 RGB thumbnail: 192 bytes ] \n [ 64x64 RGB image: 12,288 bytes ]
-```
-
-To draw a picture, you give it the caption bytes and it samples the rest: first a tiny 8x8 colour sketch, then the full
-image in 4x4-pixel blocks. The vocabulary is just the 256 possible byte values, shared by text and pixels. There are no
-pretrained parts in the model.
-
-Under the hood it is a two-level transformer (in the spirit of [MegaByte](https://arxiv.org/abs/2305.07185)):
-
-- a **global** transformer (2016 wide, 19 layers) with one position per caption/thumbnail byte (322 positions) and one
-  position per 4x4-pixel image block (256 positions);
-- a small **local** decoder (384 wide, 2 layers) that writes the 48 bytes (16 pixels x RGB) inside each block.
-
-Image bytes are modelled in block order, so the likelihood is still exact. Classifier-free guidance (against the empty
-caption) is used at sampling time.
 
 ## Quickstart
 
@@ -57,7 +39,40 @@ images, thumbnails = generate(model, ["A plate of food with broccoli and rice."]
 
 Images depend on the seed and on which other captions share the batch.
 
-No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (free T4).
+No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (free T4), or the [live demo](https://huggingface.co/spaces/emadgg/bipo-demo).
+
+
+## What this is, and what it is not
+
+This is a 64-pixel existence proof and a cost study. It shows that a from-scratch
+model, reading raw caption bytes and writing raw pixel bytes, can make recognisable
+photos at this size, for about $262 of GPU time.
+
+It is not a photorealistic image generator, and it is not a claim that bytes beat
+image tokens or latent models. We did not run that comparison. Faces, hands, small
+objects and text are not reliable at 64 pixels. About 39% of the training captions
+were machine-written.
+
+## How it works
+
+Every training example is one sequence of 12,610 bytes, and the model learns to predict the next byte:
+
+```
+[ caption: 128 bytes, UTF-8, left-padded ] \n [ 8x8 RGB thumbnail: 192 bytes ] \n [ 64x64 RGB image: 12,288 bytes ]
+```
+
+To draw a picture, you give it the caption bytes and it samples the rest: first a tiny 8x8 colour sketch, then the full
+image in 4x4-pixel blocks. The vocabulary is just the 256 possible byte values, shared by text and pixels. There are no
+pretrained parts in the model.
+
+Under the hood it is a two-level transformer (in the spirit of [MegaByte](https://arxiv.org/abs/2305.07185)):
+
+- a **global** transformer (2016 wide, 19 layers) with one position per caption/thumbnail byte (322 positions) and one
+  position per 4x4-pixel image block (256 positions);
+- a small **local** decoder (384 wide, 2 layers) that writes the 48 bytes (16 pixels x RGB) inside each block.
+
+Image bytes are modelled in block order, so the likelihood is still exact. Classifier-free guidance (against the empty
+caption) is used at sampling time.
 
 ## Results
 
@@ -125,6 +140,7 @@ eval/                 the 1,024 locked eval captions
 assets/               figures used here
 training/             research code that trained the model, eval scorer, memorization check (see training/README.md)
 EVAL.md  MODEL_CARD.md  DATA.md  LESSONS.md
+paper/BIPO-paper.pdf   the paper (added at release)
 ```
 
 Run the tests with `pip install -e ".[test]" && pytest` (a few minutes on CPU; no weights needed).

@@ -4,6 +4,8 @@
 
 Selected samples from the locked evaluation (2,048 images, one try each, no re-rolls), picked by eye from contact sheets of all 2,048 images. CLIP was not used for this selection. 64x64, shown enlarged. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).
 
+A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes. This is a 64-pixel existence proof and a cost study, not a photorealistic generator and not a claim that bytes beat image tokens. Code, a live demo, a Colab notebook and the paper PDF are in the [code repository](https://github.com/Emad-log/bipo).
+
 ## Summary
 
 | | |

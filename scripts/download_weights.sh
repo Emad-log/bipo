@@ -14,7 +14,7 @@ done
 cd "$DIR"
 cat > SHA256SUMS <<'SUMS'
 659381e41c9043d425f6fcbb8e0d70d48c0c59e3e08f19c68c2c82dd11ea87b4  byte-model-1b-ema-step1093750.safetensors
-390b5a5ea50d749fc85661a69084d1809c2f3c83627947345f98485c6f27cdab  config.json
+41733d3deb3535253fd6eeef695578ea70cd401bf9291fd853d479b620c58a3d  config.json
 SUMS
 if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
 echo "weights ready in $DIR/"

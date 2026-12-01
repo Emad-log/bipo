@@ -43,7 +43,7 @@ Images land in `samples/`. Useful flags: `--cfg 6` (follow the caption harder), 
 Captions can be at most 128 UTF-8 bytes.
 
 Speed (measured): on one H200, a batch of 4 images takes about 17 s after an 8 s load. On a 16-core CPU, one image
-takes about 35 s in fp32 and needs about 10 GB of RAM. A free Colab T4 has not been timed yet.
+takes about 33 s in fp32 and needs about 10 GB of RAM. A free Colab T4 has not been timed yet.
 
 In Python:
 

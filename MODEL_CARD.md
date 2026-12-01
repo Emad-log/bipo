@@ -33,7 +33,7 @@ images, thumbnails = generate(model, ["A red double decker bus driving down a ci
 
 Guidance: cfg 3 gives more natural images; cfg 6 follows the caption more closely with harsher colours. Generation is
 sequential (12,610 bytes per image): on one H200 a batch of 4 images takes about 17 s; on a 16-core CPU one image takes
-about 35 s in fp32 and about 10 GB of RAM.
+about 33 s in fp32 and about 10 GB of RAM.
 
 ## Training
 

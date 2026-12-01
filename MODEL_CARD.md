@@ -58,7 +58,7 @@ about 33 s in fp32 and about 10 GB of RAM.
 ## Evaluation
 
 On 1,024 held-out COCO test captions (64px FID n=1,024 vs 4,000 real; CLIP ViT-B/32 32-way R@1, chance 0.031,
-real photos 0.902):
+real photos FID floor 39.1, R@1 0.902):
 
 | | FID | CLIP R@1 |
 |---|---:|---:|

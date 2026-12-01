@@ -72,6 +72,8 @@ On 1,024 held-out COCO test captions, one sample each. FID is at 64x64 against 4
 | GLIDE (filtered) base 64px, same scorer | 385M | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | 39.1 (floor) | 0.902 (ceiling) |
 
+BIPO-1B was trained for about $262 of GPU time (about $270 including storage and setup).
+
 Please read these with the caveats:
 
 - **About 39% of the training captions were written by a model.** The Megalith-10m captions come from the Florence-2

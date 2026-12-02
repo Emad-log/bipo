@@ -4,7 +4,7 @@
 
 Selected samples from the locked evaluation (2,048 images, one try each, no re-rolls), picked by eye from contact sheets of all 2,048 images. CLIP was not used for this selection. 64x64, shown enlarged. An uncurated grid of 32 random eval captions: [assets/uncurated-32.png](assets/uncurated-32.png).
 
-A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes. This is a 64-pixel existence proof and a cost study, not a photorealistic generator and not a claim that bytes beat image tokens. Code, a live demo, a Colab notebook and the paper PDF are in the [code repository](https://github.com/Emad-log/bipo).
+A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes. To our knowledge, the first published model to generate natural photos from captions with raw bytes in and raw pixels out: no learned tokenizer, text encoder, VAE or codec, and no pretrained weights. This is a 64x64 existence proof and a cost study, not a photorealistic generator and not a claim that bytes beat image tokens. Code, a live demo, a Colab notebook and the paper PDF are in the [code repository](https://github.com/Emad-log/bipo).
 
 ## Summary
 
@@ -55,7 +55,7 @@ about 33 s in fp32 and about 10 GB of RAM.
   alone on COCO, then used to warm-start the full model; the image-block parts started from random. No outside weights.
 - **Checkpoint:** the final EMA weights (step 1,093,750), not selected on any eval.
 - **Compute:** 8 GPUs (H200, part of the run on B300), about 2 days wall clock including 3 preemptions, about $262 of
-  GPU time on this run (about $270 including storage and setup). The project has used about $1,446 of rented
+  GPU time on this run (about $270 including a failed first attempt, data preparation and probes). The project has used about $1,446 of rented
   GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 ## Evaluation
@@ -68,7 +68,7 @@ real photos FID floor 39.1, R@1 0.902):
 | cfg 3 | 46.6 ± 0.9 | 0.888 |
 | cfg 6 | 49.8 ± 1.1 | 0.919 |
 
-COCO val image bits per byte (image given the true caption and thumbnail): 3.066. A search of all 23M training images found no near-copies among the 2,048 eval samples. Full protocol, caveats and reproduction: [EVAL.md](EVAL.md).
+COCO val image bits per byte (image given the true caption and thumbnail): 3.066. None of the 2,048 generated evaluation images is a near-copy of a training image. Full protocol, caveats and reproduction: [EVAL.md](EVAL.md).
 
 ## Limitations
 

@@ -27,7 +27,7 @@ These FIDs are at 64x64 with n=1,024. They are **not comparable** to published C
 | GLIDE (filtered) base 64px, outside reference | 385M | pixel diffusion + text transformer | OpenAI filtered web set (no people) | n/a | n/a | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | | | | | floor 39.1 | 0.902 |
 
-FID standard errors for the earlier rows were about 1 to 1.5. Only the 1B weights are released. The 91M 10M-image and 400M val bits/byte are at their lowest-bpd checkpoints (6.67M and 5.0M images); at the end of those runs they were 3.169 and 3.129. The $262 figure is GPU time for the 1B run (about $270 including storage and setup). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
+FID standard errors for the earlier rows were about 1 to 1.5. Only the 1B weights are released. The 91M 10M-image and 400M val bits/byte are at their lowest-bpd checkpoints (6.67M and 5.0M images); at the end of those runs they were 3.169 and 3.129. The $262 figure is GPU time for the 1B run (about $270 including a failed first attempt, data preparation and probes). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 Notes and caveats:
 

@@ -2,12 +2,14 @@
 
 A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes.
 
-**BIPO (Bytes In, Pixels Out).** A patch-level autoregressive transformer with an exact byte-level head and an 8x8 sketch prefix. Tokenizer-free in the sense of MegaByte and BLT: no learned tokenizer or codebook, no text encoder, no VAE, no diffusion, and no outside pretrained weights in the model. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
+**BIPO (Bytes In, Pixels Out).** To our knowledge, the first published model to generate natural photos from captions with raw bytes in and raw pixels out: no learned tokenizer, text encoder, VAE or codec, and no pretrained weights. A patch-level autoregressive transformer with an exact byte-level head and an 8x8 sketch prefix. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-yellow.svg)](https://huggingface.co/spaces/emadgg/bipo-demo)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
 [![Paper (PDF)](https://img.shields.io/badge/paper-PDF-red.svg)](paper/BIPO-paper.pdf)
+
+Paper: *Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction* ([PDF](paper/BIPO-paper.pdf)).
 
 ![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
@@ -39,14 +41,16 @@ images, thumbnails = generate(model, ["A plate of food with broccoli and rice."]
 
 Images depend on the seed and on which other captions share the batch.
 
-No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (free T4), or the [live demo](https://huggingface.co/spaces/emadgg/bipo-demo).
+No GPU? Use the [Colab notebook](notebooks/bipo_colab.ipynb) (tested on an H200 GPU; a free T4 may work but is untested), or the [live demo](https://huggingface.co/spaces/emadgg/bipo-demo).
 
 
 ## What this is, and what it is not
 
-This is a 64-pixel existence proof and a cost study. It shows that a from-scratch
+This is a 64x64 existence proof and a cost study. It shows that a from-scratch
 model, reading raw caption bytes and writing raw pixel bytes, can make recognisable
-photos at this size, for about $262 of GPU time on the 1B run (about $1,446 of rented GPU time for the project since October 4, plus $170 to $200 in September with some costs unrecorded).
+photos at this size, for about $262 of GPU time on the 1B run (about $1,446 of rented GPU time for the project since October 4, plus $170 to $200 in September with some costs unrecorded). Training saw 70M
+image samples from about 23M image-caption pairs (COCO, CC3M, CC12M and Megalith-10m;
+COCO is 0.5% of the rows, up-weighted to 2% per epoch).
 
 It is not a photorealistic image generator, and it is not a claim that bytes beat
 image tokens or latent models. We did not run that comparison. Faces, hands, small
@@ -87,7 +91,7 @@ On 1,024 held-out COCO test captions, one sample each. FID is at 64x64 against 4
 | GLIDE (filtered) base 64px, same scorer | 385M | n/a | 66.9 / 72.3 | 0.771 / 0.800 |
 | real COCO photos | | | 39.1 (floor) | 0.902 (ceiling) |
 
-BIPO-1B was trained for about $262 of GPU time (about $270 including storage and setup). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
+BIPO-1B was trained for about $262 of GPU time (about $270 including a failed first attempt, data preparation and probes). The project has used about $1,446 of rented GPU time since October 4, plus $170 to $200 in September with some costs unrecorded.
 
 About 39% of the training captions were written by Florence-2 (the network itself has no pretrained parts). GLIDE is a reference, not a matched baseline: it was trained without people and, by its authors' account, not on COCO, while BIPO-1B saw each COCO train image about 12 times. These numbers do not show that bytes beat tokens. CLIP R@1 is saturated at cfg 6, 64px FID with 1,024 samples is not comparable to published FID-30k, and there was one training seed.
 
@@ -109,7 +113,7 @@ About 39% of the training captions were written by Florence-2 (the network itsel
 - Trained on minimally filtered web data: expect web biases and stereotypes. No safety filter is built in.
 - One training run, no human evaluation, no bias evaluation. More in the [model card](MODEL_CARD.md).
 
-A search of all 23M training images found no near-copies among the 2,048 evaluation samples (details in [EVAL.md](EVAL.md#memorization-check)).
+None of the 2,048 generated evaluation images is a near-copy of a training image (search of all 23M training images; details in [EVAL.md](EVAL.md#memorization-check)).
 
 ## What we learned
 
@@ -126,13 +130,15 @@ BIPO builds on byte-level and pixel-level autoregressive modelling:
 [MegaByte](https://arxiv.org/abs/2305.07185) (patch-level global model + local byte decoder),
 [bGPT](https://arxiv.org/abs/2402.19155) (modelling files as bytes) and
 [H-Net](https://arxiv.org/abs/2507.07955) (learned byte chunking; our fixed patches beat learned chunks at small scale).
-What is new here is the combination: natural captioned photos, caption bytes in and pixel bytes out, one vocabulary,
-no pretrained parts in the model, at about 1B parameters.
+To our knowledge, this is the first published model to generate natural photos
+from captions with raw bytes in and raw pixels out. The closest prior work is EvaByte
+(JPEG file bytes, no generation metric) and PixelBytes / pixl (palette sprites at small
+scale), which differ in the ways that matter for that claim.
 
 ## Repository layout
 
 ```
-bipo/            standalone model + sampler (model.py) and the CLI (sample.py)
+bipo/                 standalone model + sampler (model.py) and the CLI (sample.py)
 notebooks/            Colab demo
 scripts/              download_weights.sh (fetches and checksums the weights)
 tests/                fast model tests; parity test against the training code
@@ -140,7 +146,7 @@ eval/                 the 1,024 locked eval captions
 assets/               figures used here
 training/             research code that trained the model, eval scorer, memorization check (see training/README.md)
 EVAL.md  MODEL_CARD.md  DATA.md  LESSONS.md
-paper/BIPO-paper.pdf   the paper (added at release)
+paper/                the paper PDF (BIPO-paper.pdf)
 ```
 
 Run the tests with `pip install -e ".[test]" && pytest` (a few minutes on CPU; no weights needed).
@@ -150,11 +156,11 @@ Questions and problems: please open a GitHub issue.
 
 ```bibtex
 @misc{bipo2026,
-  title        = {BIPO: Bytes In, Pixels Out},
-  author       = {{The BIPO authors}},
+  title        = {Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction},
+  author       = {Ghasemy, Emad},
   year         = {2026},
   howpublished = {\url{https://github.com/Emad-log/bipo}},
-  note         = {1B-parameter byte-level autoregressive text-to-image model}
+  note         = {Paper and BIPO-1B model, code and weights}
 }
 ```
 

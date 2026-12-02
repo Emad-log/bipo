@@ -53,5 +53,5 @@ Most ideas failed. This is the short, honest list. Costs are rented-GPU dollars.
   pass; a tiny CPU run of the real entry point would have caught it.
 - **An API error is not "zero instances".** Treat failed status calls as unknown, never as "nothing is running".
 
-Total spend for the whole project, including every failed experiment, was about $1,300; the final 1B run was about
-$262 of GPU time (about $270 including storage and setup).
+Total rented GPU time for the project since October 4, including every failed experiment, was about $1,446 (plus $170 to
+$200 in September, some of it unrecorded); the final 1B run was about $262 of GPU time (about $270 including a failed first attempt, data preparation and probes).

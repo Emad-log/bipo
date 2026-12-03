@@ -2,6 +2,12 @@
 
 A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 photo as raw RGB bytes.
 
+<p align="center">
+  <img src="assets/bipo-draws-sunset.gif" alt="BIPO-1B drawing a beach at sunset from caption bytes">
+</p>
+
+<sub>Caption bytes in, pixel bytes out: BIPO-1B drawing "A beach at sunset with waves and an orange sky." (8x8 sketch first, then 4x4 tiles).</sub>
+
 **BIPO (Bytes In, Pixels Out).** To our knowledge, the first published model to generate natural photos from captions with raw bytes in and raw pixels out: no learned tokenizer, text encoder, VAE or codec, and no pretrained weights. A patch-level autoregressive transformer with an exact byte-level head and an 8x8 sketch prefix. Inputs and outputs are raw bytes, and the global model groups image bytes into fixed 4x4-pixel patches (48 bytes each).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-yellow.svg)](https://huggingface.co/spaces/emadgg/bipo-demo)

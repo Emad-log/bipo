@@ -13,9 +13,9 @@ A 1B-parameter model that reads a caption as raw text bytes and writes a 64x64 p
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Emad-log/bipo/blob/main/notebooks/bipo_colab.ipynb) [![Weights on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-emadgg%2Fbipo--1b-yellow)](https://huggingface.co/emadgg/bipo-1b) [![Demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-yellow.svg)](https://huggingface.co/spaces/emadgg/bipo-demo)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Weights: CC BY-NC 4.0](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-lightgrey.svg)](WEIGHTS_LICENSE)
-[![Paper (PDF)](https://img.shields.io/badge/paper-PDF-red.svg)](paper/BIPO-paper.pdf)
+[![Paper (PDF)](https://img.shields.io/badge/paper-PDF-red.svg)](paper/BIPO-paper.pdf) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24901627.svg)](https://doi.org/10.5281/zenodo.24901627)
 
-Paper: *Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction* ([PDF](paper/BIPO-paper.pdf)).
+Paper: *Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction* ([PDF](paper/BIPO-paper.pdf), [Zenodo](https://doi.org/10.5281/zenodo.24901627)).
 
 ![Selected samples from BIPO-1B](assets/showcase-selected.png)
 
@@ -161,12 +161,13 @@ Questions and problems: please open a GitHub issue.
 ## Citation
 
 ```bibtex
-@misc{bipo2026,
-  title        = {Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction},
-  author       = {Ghasemy, Emad},
-  year         = {2026},
-  howpublished = {\url{https://github.com/Emad-log/bipo}},
-  note         = {Paper and BIPO-1B model, code and weights}
+@misc{ghasemy2026bipo,
+  title={Bytes In, Pixels Out: Text-to-Image Generation as Next-Byte Prediction},
+  author={Ghasemy, Emad},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.24901627},
+  url={https://doi.org/10.5281/zenodo.24901627}
 }
 ```
 
